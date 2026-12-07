@@ -1,0 +1,45 @@
+# Default values for the webapp-stack chart.
+# Override with --set (e.g. --set app.replicaCount=3) or -f my-values.yaml.
+
+app:
+  replicaCount: 2
+  image:
+    repository: webapp-api
+    tag: task3
+    pullPolicy: IfNotPresent
+  title: "hello in MLOPS MENA COMMUNITY"
+  environment: dev
+
+mysql:
+  database: webapp
+  port: 3306
+  auth:
+    rootPassword: rootpass123
+    user: webapp
+    password: webapp123
+    replicationUser: repl
+    replicationPassword: repl123
+  write:
+    replicaCount: 1
+    image:
+      repository: webapp-mysql
+      tag: task3
+      pullPolicy: IfNotPresent
+  read:
+    replicaCount: 2
+    image:
+      repository: webapp-mysql
+      tag: task3
+      pullPolicy: IfNotPresent
+
+storage:
+  pv:
+    size: 2Gi
+    hostPath: /data/webapp-mysql
+    node: minikube-m02     # all MySQL Pods share this hostPath, so they must run here
+  pvc:
+    size: 2Gi
+  storageClassName: manual
+
+ingress:
+  className: nginx
